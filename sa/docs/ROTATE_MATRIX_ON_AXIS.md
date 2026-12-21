@@ -17,4 +17,4 @@ The position behaves the same way: PreConcat keeps the object in place (it turns
 
 Use `1` or `2` when you want to keep what the matrix already does. This is the only command that adds a rotation instead of replacing it. `SET_MATRIX_X_ROTATION`, `SET_MATRIX_Y_ROTATION`, `SET_MATRIX_Z_ROTATION` and `SET_MATRIX_ROTATION` all rebuild the rotation.
 
-The angle is in degrees here, while SET_MATRIX_ROTATION takes radians.
+The angle is in degrees here, while SET_MATRIX_ROTATION takes radians. The axis must not be zero: a zero axis is invalid and produces an invalid matrix.

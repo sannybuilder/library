@@ -4,6 +4,6 @@ Each circle is given by its center `x`, `y` and radius `r`. The four outputs are
 
 When the circles do not meet, the condition is false and all four outputs are set to `0.0`. The circles do not meet when the distance between the centers is greater than `r1 + r2`, or smaller than `|r1 - r2|` (one circle is completely inside the other without touching).
 
-Concentric circles with equal radii are not special-cased: the distance between the centers is `0` and the calculation divides by zero, so the outputs are not meaningful even though the condition reports true.
+Coincident circles (same center and radius) have no two distinct intersection points, and negative radii are not meaningful; in both cases the command returns false and sets all four outputs to `0.0`, as it does for concentric circles of different radii.
 
 The command has no memory side effects and does not use the game world.

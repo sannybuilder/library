@@ -17,4 +17,4 @@ A quaternion has no position; only the rotation is affected.
 
 Every turn is floating-point math, so the quaternion's length slowly drifts from `1.0` as turns are chained. The drift is very small — after 10,000 turns around `(1, 2, 3)` by 37 degrees in the test suite the squared length is about `0.999984` — but a non-unit quaternion turns into a slightly scaled rotation matrix. Pass the quaternion through GET_NORMALISED_QUAT before writing it into a matrix with SET_MATRIX_ROTATION_FROM_QUAT after long chains (or whenever exact unit length matters).
 
-Watch out where the quaternion comes from: a quaternion taken with GET_BONE_QUAT belongs to the game's animation frame, so turning it changes how the character animates.
+Watch out where the quaternion comes from: a quaternion taken with GET_BONE_QUAT belongs to the game's animation frame, so turning it changes how the character animates. The axis must not be zero: a zero axis is invalid and produces an invalid rotation.

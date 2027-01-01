@@ -990,7 +990,6 @@ export const CoronaType = {
   "Moon": 2,
   "Reflect": 3,
   "Headlight": 4,
-  "None": 5,
   "Ring": 9
 };
 export const PlayerMood = {
@@ -2252,30 +2251,31 @@ export const CarNodeDoor = {
   "DoorLR": 11
 };
 export const CarNode = {
-  "Chassis": 0,
-  "WheelRF": 1,
-  "WheelRM": 2,
-  "WheelRB": 3,
-  "WheelLF": 4,
-  "WheelLM": 5,
-  "WheelLB": 6,
-  "DoorRF": 7,
-  "DoorRR": 8,
-  "DoorLF": 9,
-  "DoorLR": 10,
-  "BumpFront": 11,
-  "BumpRear": 12,
-  "WingRF": 13,
-  "WingLF": 14,
-  "Bonnet": 15,
-  "Boot": 16,
-  "Windscreen": 17,
-  "Exhaust": 18,
-  "MiscA": 19,
-  "MiscB": 20,
-  "MiscC": 21,
-  "MiscD": 22,
-  "MiscE": 23
+  "None": 0,
+  "Chassis": 1,
+  "WheelRF": 2,
+  "WheelRM": 3,
+  "WheelRB": 4,
+  "WheelLF": 5,
+  "WheelLM": 6,
+  "WheelLB": 7,
+  "DoorRF": 8,
+  "DoorRR": 9,
+  "DoorLF": 10,
+  "DoorLR": 11,
+  "BumpFront": 12,
+  "BumpRear": 13,
+  "WingRF": 14,
+  "WingLF": 15,
+  "Bonnet": 16,
+  "Boot": 17,
+  "Windscreen": 18,
+  "Exhaust": 19,
+  "MiscA": 20,
+  "MiscB": 21,
+  "MiscC": 22,
+  "MiscD": 23,
+  "MiscE": 24
 };
 export const RwCombine = {
   "Replace": 0,
@@ -2554,23 +2554,17 @@ export const ComponentStates = {
   "Dam": 2
 };
 export const BlendValues = {
-  "Zero": 0,
-  "One": 1,
-  "Srccolor": 2,
-  "Invsrccolor": 3,
-  "Srcalpha": 4,
-  "Invsrcalpha": 5,
-  "Destalpha": 6,
-  "Invdestalpha": 7,
-  "Destcolor": 8,
-  "Invdestcolor": 9,
-  "Srcalphasat": 10,
-  "Bothsrcalpha": 11,
-  "Bothinvsrcalpha": 12,
-  "Blendfactor": 13,
-  "Invblendfactor": 14,
-  "Srccolor2": 15,
-  "Invsrccolor2": 16
+  "Zero": 1,
+  "One": 2,
+  "Srccolor": 3,
+  "Invsrccolor": 4,
+  "Srcalpha": 5,
+  "Invsrcalpha": 6,
+  "Destalpha": 7,
+  "Invdestalpha": 8,
+  "Destcolor": 9,
+  "Invdestcolor": 10,
+  "Srcalphasat": 11
 };
 export const VehicleDoors = {
   "Rf": 0,
@@ -2632,30 +2626,33 @@ export const VehicleClasses = {
 export const LightTypesCar = {
   "HeadLightLeft": 0,
   "HeadLightRight": 1,
-  "RearLightRight": 2,
-  "RearLightLeft": 3
+  "RearLightLeft": 2,
+  "RearLightRight": 3
 };
 export const LightTypes = {
   "Default": 0,
   "Directional": 1,
   "Dark": 2,
-  "Global": 3
+  "Global": 3,
+  "OnlyFogEffect": 4,
+  "Smog": 5
 };
 export const ShadowTypes = {
-  "Shadow": 0,
-  "Light": 1
+  "None": 0,
+  "Shadow": 1,
+  "Light": 2
 };
 export const ShadowTextures = {
-  "Car": 0,
-  "Ped": 1,
-  "Explosion": 2,
-  "Heli": 3,
-  "Headlight": 4,
-  "Bloodpool": 5,
-  "Headlight1": 6,
-  "Bike": 7,
-  "Rcbaron": 8,
-  "Lamp": 9
+  "Car": 1,
+  "Ped": 2,
+  "Explosion": 3,
+  "Heli": 4,
+  "Headlight": 5,
+  "Bloodpool": 6,
+  "Headlight1": 7,
+  "Bike": 8,
+  "Rcbaron": 9,
+  "Lamp": 10
 };
 export const TrafficLightColors = {
   "Green": 0,
@@ -2668,13 +2665,13 @@ export const PositionTypes = {
   "World": 2
 };
 export const ProjectileTypes = {
-  "Grenade": 0,
-  "Teargas": 1,
-  "Molotov": 2,
-  "Rocket": 3,
-  "RocketHs": 4,
-  "FreefallBomb": 5,
-  "RocketFlare": 6
+  "Grenade": 16,
+  "Teargas": 17,
+  "Molotov": 18,
+  "Rocket": 19,
+  "RocketHs": 20,
+  "FreefallBomb": 21,
+  "RocketFlare": 58
 };
 export const ParamTypes = {
   "Int": 0,

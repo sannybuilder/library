@@ -56563,7 +56563,7 @@
           "id": "0D00",
           "name": "MULTIPLY_MATRICES",
           "num_params": 3,
-          "short_desc": "Multiplies two RwMatrix matrices: result = matrixA * matrixB",
+          "short_desc": "Multiplies two matrices and stores the result in a third one",
           "attrs": {
             "is_constructor": true,
             "is_static": true
@@ -56601,7 +56601,7 @@
           "id": "0D01",
           "name": "ROTATE_MATRIX_ON_AXIS",
           "num_params": 6,
-          "short_desc": "Rotates a matrix around a specified axis vector by an angle (degrees) using the given combine operation (RwOpCombineType)",
+          "short_desc": "Rotates a matrix around the given axis by an angle in degrees using the specified combine operation",
           "class": "Matrix",
           "member": "RotateOnAxis"
         },
@@ -56622,7 +56622,7 @@
           "id": "0D02",
           "name": "GET_MATRIX_X_ANGLE",
           "num_params": 2,
-          "short_desc": "Gets the X (right vector) Euler angle of a matrix in degrees",
+          "short_desc": "Returns the roll of a matrix in degrees, taken from its right vector",
           "class": "Matrix",
           "member": "GetXAngle"
         },
@@ -56643,7 +56643,7 @@
           "id": "0D03",
           "name": "GET_MATRIX_Y_ANGLE",
           "num_params": 2,
-          "short_desc": "Gets the Y (up vector) Euler angle of a matrix in degrees",
+          "short_desc": "Returns the pitch of a matrix in degrees, taken from its up vector",
           "class": "Matrix",
           "member": "GetYAngle"
         },
@@ -56664,7 +56664,7 @@
           "id": "0D04",
           "name": "GET_MATRIX_Z_ANGLE",
           "num_params": 2,
-          "short_desc": "Gets the Z (at vector) Euler angle of a matrix in degrees",
+          "short_desc": "Returns the Z angle of a matrix in degrees, derived from its right vector",
           "class": "Matrix",
           "member": "GetZAngle"
         },
@@ -56690,7 +56690,7 @@
           "id": "0D05",
           "name": "SET_MATRIX_POSITION",
           "num_params": 4,
-          "short_desc": "Sets the position (translation) component of a matrix from X, Y, Z coordinates",
+          "short_desc": "Sets the position (translation) of a matrix",
           "class": "Matrix",
           "member": "SetPosition"
         },
@@ -56721,7 +56721,7 @@
           "id": "0D06",
           "name": "GET_MATRIX_POSITION",
           "num_params": 4,
-          "short_desc": "Extracts the position (translation) X, Y, Z components from a matrix"
+          "short_desc": "Returns the position (translation) of a matrix"
         },
         {
           "input": [
@@ -56762,7 +56762,7 @@
           "id": "0D07",
           "name": "GET_COORDS_OFFSETS_RELATIVE_TO_MATRIX",
           "num_params": 7,
-          "short_desc": "Transforms world-space coordinates into local coordinates relative to a matrix (inverse transform)",
+          "short_desc": "Converts world coordinates into offsets relative to a matrix (inverse transform)",
           "attrs": {
             "is_static": true
           }
@@ -56774,22 +56774,22 @@
               "type": "Matrix"
             },
             {
-              "name": "x",
+              "name": "rotationX",
               "type": "float"
             },
             {
-              "name": "y",
+              "name": "rotationY",
               "type": "float"
             },
             {
-              "name": "z",
+              "name": "rotationZ",
               "type": "float"
             }
           ],
           "id": "0D08",
           "name": "SET_MATRIX_ROTATION",
           "num_params": 4,
-          "short_desc": "Sets the rotation of a matrix from Euler angles (pitch, yaw, roll in degrees) while preserving its position",
+          "short_desc": "Sets the rotation of a matrix from the given Euler angles in radians, keeping its position",
           "class": "Matrix",
           "member": "Rotate"
         },
@@ -56800,14 +56800,14 @@
               "type": "Matrix"
             },
             {
-              "name": "destination",
+              "name": "source",
               "type": "Matrix"
             }
           ],
           "id": "0D09",
           "name": "COPY_MATRIX",
           "num_params": 2,
-          "short_desc": "Copies all 16 elements of one RwMatrix to another (deep copy)",
+          "short_desc": "Copies all 16 elements of the source matrix into the destination matrix",
           "class": "Matrix",
           "member": "Copy"
         },
@@ -56850,7 +56850,7 @@
           "id": "0D0A",
           "name": "GET_OFFSET_FROM_MATRIX_IN_WORLD_COORDS",
           "num_params": 7,
-          "short_desc": "Transforms a local offset vector into world-space coordinates using the matrix",
+          "short_desc": "Converts an offset in the matrix's object space into world coordinates",
           "class": "Matrix",
           "member": "GetOffset"
         },
@@ -56868,7 +56868,7 @@
           "output": [
             {
               "name": "matrix",
-              "type": "any",
+              "type": "Matrix",
               "source": "var_any"
             }
           ],
@@ -56878,7 +56878,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Gets the world matrix (LTM) of a character's specified bone for direct manipulation"
+          "short_desc": "Returns the matrix of a character's bone for the current animation frame"
         },
         {
           "input": [
@@ -56904,7 +56904,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Gets the world matrix (LTM) of a named vehicle component frame (e.g. wheel, door, bumper)",
+          "short_desc": "Returns the world matrix of a named car component frame (e.g. wheel_lf_dummy)",
           "class": "Car",
           "member": "GetComponentMatrix"
         },
@@ -56915,7 +56915,7 @@
               "type": "Car"
             },
             {
-              "name": "name",
+              "name": "componentName",
               "type": "string"
             }
           ],
@@ -56932,7 +56932,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Finds and returns a pointer to a vehicle component (RwFrame) by its dummy name",
+          "short_desc": "Returns the frame of a named car component (e.g. wheel_lf_dummy)",
           "class": "Car",
           "member": "GetComponent"
         },
@@ -56943,7 +56943,7 @@
               "type": "Car"
             },
             {
-              "name": "component",
+              "name": "componentName",
               "type": "string"
             },
             {
@@ -56957,7 +56957,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Sets the visibility/state of a named vehicle component (e.g. damaged, broken, intact)"
+          "short_desc": "Sets the visibility state of a named car component"
         },
         {
           "input": [
@@ -56976,7 +56976,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Sets the alpha (transparency) for a car's model (0=invisible, 255=opaque)"
+          "short_desc": "Sets the alpha of a car's model (0 - invisible, 255 - opaque)"
         },
         {
           "input": [
@@ -56995,7 +56995,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Sets the alpha (transparency) for a character's model (0=invisible, 255=opaque)"
+          "short_desc": "Sets the alpha of a character's model (0 - invisible, 255 - opaque)"
         },
         {
           "input": [
@@ -57005,7 +57005,7 @@
             },
             {
               "name": "alpha",
-              "type": "any"
+              "type": "int"
             }
           ],
           "id": "0D11",
@@ -57014,7 +57014,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Sets the alpha (transparency) for an object's model (0=invisible, 255=opaque)"
+          "short_desc": "Sets the alpha of an object's model (0 - invisible, 255 - opaque)"
         },
         {
           "input": [
@@ -57037,7 +57037,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Sets the alpha (transparency) for a specific named vehicle component model",
+          "short_desc": "Sets the alpha of every atomic attached to a named car component frame (0 - invisible, 255 - opaque)",
           "class": "Car",
           "member": "SetComponentModelAlpha"
         },
@@ -57045,7 +57045,7 @@
           "input": [
             {
               "name": "matrix",
-              "type": "any"
+              "type": "Matrix"
             },
             {
               "name": "angle",
@@ -57055,13 +57055,13 @@
           "id": "0D13",
           "name": "SET_MATRIX_X_ROTATION",
           "num_params": 2,
-          "short_desc": "Sets only the X (right vector) rotation angle of a matrix in degrees, preserving Y and Z"
+          "short_desc": "Rebuilds the matrix rotation as a rotation about X only, in degrees; the other axes are discarded"
         },
         {
           "input": [
             {
               "name": "matrix",
-              "type": "any"
+              "type": "Matrix"
             },
             {
               "name": "angle",
@@ -57071,13 +57071,13 @@
           "id": "0D14",
           "name": "SET_MATRIX_Y_ROTATION",
           "num_params": 2,
-          "short_desc": "Sets only the Y (up vector) rotation angle of a matrix in degrees, preserving X and Z"
+          "short_desc": "Rebuilds the matrix rotation as a rotation about Y only, in degrees; the other axes are discarded"
         },
         {
           "input": [
             {
               "name": "matrix",
-              "type": "any"
+              "type": "Matrix"
             },
             {
               "name": "angle",
@@ -57087,45 +57087,45 @@
           "id": "0D15",
           "name": "SET_MATRIX_Z_ROTATION",
           "num_params": 2,
-          "short_desc": "Sets only the Z (at vector) rotation angle of a matrix in degrees, preserving X and Y"
+          "short_desc": "Rebuilds the matrix rotation as a rotation about Z only, in degrees; the other axes are discarded"
         },
         {
           "input": [
             {
               "name": "matrix",
-              "type": "any"
+              "type": "Matrix"
             },
             {
               "name": "quat",
-              "type": "any"
+              "type": "int"
             }
           ],
           "id": "0D16",
           "name": "SET_MATRIX_ROTATION_FROM_QUAT",
           "num_params": 2,
-          "short_desc": "Sets a matrix's rotation from a quaternion (CQuaternion)"
+          "short_desc": "Sets the rotation of a matrix from a quaternion"
         },
         {
           "input": [
             {
               "name": "matrix",
-              "type": "any"
+              "type": "Matrix"
             },
             {
               "name": "quat",
-              "type": "any"
+              "type": "int"
             }
           ],
           "id": "0D17",
           "name": "SET_QUAT_FROM_MATRIX",
           "num_params": 2,
-          "short_desc": "Converts a matrix's rotation into a quaternion (CQuaternion)"
+          "short_desc": "Converts the rotation of a matrix into a quaternion"
         },
         {
           "input": [
             {
               "name": "quat",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "x",
@@ -57151,55 +57151,55 @@
           "id": "0D18",
           "name": "ROTATE_QUAT_ON_AXIS",
           "num_params": 6,
-          "short_desc": "Rotates a quaternion around a specified axis by an angle (degrees) with combine operation"
+          "short_desc": "Rotates a quaternion around the given axis by an angle in degrees using the specified combine operation"
         },
         {
           "input": [
             {
               "name": "quat",
-              "type": "any"
+              "type": "int"
             }
           ],
           "output": [
             {
               "name": "quat",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             }
           ],
           "id": "0D19",
           "name": "GET_NORMALISED_QUAT",
           "num_params": 2,
-          "short_desc": "Normalizes a quaternion to unit length and stores the result"
+          "short_desc": "Writes a normalized copy of a quaternion into another one"
         },
         {
           "input": [
             {
               "name": "quat1",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "quat2",
-              "type": "any"
+              "type": "int"
             }
           ],
           "output": [
             {
               "name": "quat",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             }
           ],
           "id": "0D1A",
           "name": "MULTIPLY_QUATS",
           "num_params": 3,
-          "short_desc": "Multiplies two quaternions: result = quat1 * quat2 (quaternion concatenation)"
+          "short_desc": "Multiplies two quaternions and stores the result in a third one"
         },
         {
           "input": [
             {
               "name": "entity",
-              "type": "any"
+              "type": "int"
             }
           ],
           "output": [
@@ -57210,40 +57210,40 @@
             },
             {
               "name": "class",
-              "type": "EntityClasses",
+              "type": "int",
               "source": "var_any"
             }
           ],
           "id": "0D1B",
           "name": "GET_ENTITY_TYPE_AND_CLASS",
           "num_params": 3,
-          "short_desc": "Gets the entity type and class (vtable identifier) of any game entity pointer"
+          "short_desc": "Returns the type and the class (vtable address) of an entity"
         },
         {
           "input": [
             {
               "name": "vector",
-              "type": "any"
+              "type": "int"
             }
           ],
           "id": "0D1C",
           "name": "NORMALISE_VECTOR",
           "num_params": 1,
-          "short_desc": "Normalizes a 3D vector (CVector) to unit length in-place"
+          "short_desc": "Normalizes a 3D vector in place"
         },
         {
           "input": [
             {
-              "name": "slerp",
-              "type": "any"
+              "name": "result",
+              "type": "Matrix"
             },
             {
-              "name": "matrix1",
-              "type": "any"
+              "name": "fromMatrix",
+              "type": "Matrix"
             },
             {
-              "name": "matrix2",
-              "type": "any"
+              "name": "toMatrix",
+              "type": "Matrix"
             },
             {
               "name": "t",
@@ -57253,21 +57253,21 @@
           "id": "0D1D",
           "name": "INTERPOLATE_MATRIX",
           "num_params": 4,
-          "short_desc": "Performs spherical linear interpolation (slerp) between two matrix rotations via quaternions"
+          "short_desc": "Performs spherical linear interpolation (slerp) between two matrix rotations"
         },
         {
           "input": [
             {
-              "name": "quatSlerp",
-              "type": "any"
+              "name": "result",
+              "type": "int"
             },
             {
               "name": "fromQuat",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "toQuat",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "t",
@@ -57277,7 +57277,7 @@
           "id": "0D1E",
           "name": "QUAT_SLERP",
           "num_params": 4,
-          "short_desc": "Performs spherical linear interpolation (slerp) between two quaternions with factor t"
+          "short_desc": "Performs spherical linear interpolation (slerp) between two quaternions"
         },
         {
           "input": [
@@ -57296,7 +57296,7 @@
           "id": "0D1F",
           "name": "GET_COMPONENT_CHILD_COMPONENT",
           "num_params": 2,
-          "short_desc": "Gets the first child frame (RwFrame) of a component",
+          "short_desc": "Returns the first child frame of a component",
           "class": "Component",
           "member": "GetChildComponent"
         },
@@ -57317,7 +57317,7 @@
           "id": "0D20",
           "name": "GET_COMPONENT_NEXT_COMPONENT",
           "num_params": 2,
-          "short_desc": "Gets the next sibling frame (RwFrame) of a component",
+          "short_desc": "Returns the next sibling frame of a component",
           "class": "Component",
           "member": "GetNextComponent"
         },
@@ -57338,7 +57338,7 @@
           "id": "0D21",
           "name": "GET_COMPONENT_NAME",
           "num_params": 2,
-          "short_desc": "Gets the name string of a component (RwFrame) node",
+          "short_desc": "Returns the name of a component frame",
           "class": "Component",
           "member": "GetName"
         },
@@ -57352,14 +57352,14 @@
           "output": [
             {
               "name": "worldMatrix",
-              "type": "any",
+              "type": "Matrix",
               "source": "var_any"
             }
           ],
           "id": "0D22",
           "name": "GET_COMPONENT_WORLD_MATRIX",
           "num_params": 2,
-          "short_desc": "Gets the world matrix (Local Transform Matrix/LTM) of a component",
+          "short_desc": "Returns the world matrix (LTM) of a component frame",
           "class": "Component",
           "member": "GetWorldMatrix"
         },
@@ -57373,14 +57373,14 @@
           "output": [
             {
               "name": "modellingMatrix",
-              "type": "any",
+              "type": "Matrix",
               "source": "var_any"
             }
           ],
           "id": "0D23",
           "name": "GET_COMPONENT_MODELLING_MATRIX",
           "num_params": 2,
-          "short_desc": "Gets the local modelling matrix of a component (relative to its parent)",
+          "short_desc": "Returns the local (modelling) matrix of a component frame",
           "class": "Component",
           "member": "GetModellingMatrix"
         },
@@ -57388,7 +57388,7 @@
           "input": [
             {
               "name": "quat",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "x",
@@ -57403,96 +57403,96 @@
               "type": "float"
             },
             {
-              "name": "angle",
+              "name": "real",
               "type": "float"
             }
           ],
           "id": "0D24",
           "name": "INITIALISE_QUAT",
           "num_params": 5,
-          "short_desc": "Initializes a quaternion from X, Y, Z axis components and angle (degrees)"
+          "short_desc": "Writes the X, Y, Z and W components into a quaternion"
         },
         {
           "input": [
             {
               "name": "matrix",
-              "type": "any"
+              "type": "Matrix"
             },
             {
-              "name": "a",
+              "name": "rightX",
               "type": "float"
             },
             {
-              "name": "b",
+              "name": "rightY",
               "type": "float"
             },
             {
-              "name": "c",
+              "name": "rightZ",
               "type": "float"
             },
             {
-              "name": "d",
+              "name": "rightFlags",
               "type": "int"
             },
             {
-              "name": "e",
+              "name": "upX",
               "type": "float"
             },
             {
-              "name": "f",
+              "name": "upY",
               "type": "float"
             },
             {
-              "name": "g",
+              "name": "upZ",
               "type": "float"
             },
             {
-              "name": "h",
+              "name": "upFlags",
               "type": "int"
             },
             {
-              "name": "i",
+              "name": "atX",
               "type": "float"
             },
             {
-              "name": "j",
+              "name": "atY",
               "type": "float"
             },
             {
-              "name": "k",
+              "name": "atZ",
               "type": "float"
             },
             {
-              "name": "l",
+              "name": "atFlags",
               "type": "int"
             },
             {
-              "name": "m",
+              "name": "posX",
               "type": "float"
             },
             {
-              "name": "n",
+              "name": "posY",
               "type": "float"
             },
             {
-              "name": "o",
+              "name": "posZ",
               "type": "float"
             },
             {
-              "name": "p",
+              "name": "posFlags",
               "type": "int"
             }
           ],
           "id": "0D25",
           "name": "INITIALISE_MATRIX",
           "num_params": 17,
-          "short_desc": "Sets all 16 elements of a matrix individually (right, up, at vectors and position with flags)"
+          "short_desc": "Writes all 16 elements into a matrix (right, up, at and position with their flags)"
         },
         {
           "input": [
             {
               "name": "vector",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "x",
@@ -57510,17 +57510,17 @@
           "id": "0D26",
           "name": "INITIALISE_VECTOR",
           "num_params": 4,
-          "short_desc": "Initializes a 3D vector (CVector) from X, Y, Z components"
+          "short_desc": "Writes the X, Y, Z components into a 3D vector"
         },
         {
           "input": [
             {
               "name": "source",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "destination",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "size",
@@ -57530,13 +57530,13 @@
           "id": "0D27",
           "name": "MEMCPY",
           "num_params": 3,
-          "short_desc": "Copies a block of memory from source to destination with specified byte size"
+          "short_desc": "Copies a block of memory of the given size from one address to another"
         },
         {
           "input": [
             {
               "name": "vector",
-              "type": "any"
+              "type": "int"
             }
           ],
           "output": [
@@ -57559,13 +57559,13 @@
           "id": "0D28",
           "name": "GET_VECTOR_ELEMENTS",
           "num_params": 4,
-          "short_desc": "Extracts the X, Y, Z components from a 3D vector (CVector)"
+          "short_desc": "Returns the X, Y, Z components of a 3D vector"
         },
         {
           "input": [
             {
               "name": "quat",
-              "type": "any"
+              "type": "int"
             }
           ],
           "output": [
@@ -57585,7 +57585,7 @@
               "source": "var_any"
             },
             {
-              "name": "angle",
+              "name": "real",
               "type": "float",
               "source": "var_any"
             }
@@ -57593,7 +57593,7 @@
           "id": "0D29",
           "name": "GET_QUAT_ELEMENTS",
           "num_params": 5,
-          "short_desc": "Extracts the X, Y, Z, W components from a quaternion (CQuaternion)"
+          "short_desc": "Returns the X, Y, Z and W components of a quaternion"
         },
         {
           "input": [
@@ -57612,7 +57612,7 @@
           "id": "0D2A",
           "name": "GET_CAR_NUM_COLLIDED_ENTITIES",
           "num_params": 2,
-          "short_desc": "Gets the number of entities currently collided with by a car"
+          "short_desc": "Returns the number of entities a car is currently in contact with"
         },
         {
           "input": [
@@ -57631,7 +57631,7 @@
           "id": "0D2B",
           "name": "GET_CHAR_NUM_COLLIDED_ENTITIES",
           "num_params": 2,
-          "short_desc": "Gets the number of entities currently collided with by a character"
+          "short_desc": "Returns the number of entities a character is currently in contact with"
         },
         {
           "input": [
@@ -57643,71 +57643,71 @@
           "output": [
             {
               "name": "numCollidedEntities",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             }
           ],
           "id": "0D2C",
           "name": "GET_OBJECT_NUM_COLLIDED_ENTITIES",
           "num_params": 2,
-          "short_desc": "Gets the number of entities currently collided with by an object"
+          "short_desc": "Returns the number of entities an object is currently in contact with"
         },
         {
           "output": [
             {
               "name": "year",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             },
             {
               "name": "month",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             },
             {
               "name": "dayOfWeek",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             },
             {
               "name": "day",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             },
             {
               "name": "hour",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             },
             {
               "name": "minute",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             },
             {
               "name": "second",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             },
             {
               "name": "milliseconds",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             }
           ],
           "id": "0D2D",
           "name": "GET_LOCAL_TIME",
           "num_params": 8,
-          "short_desc": "Gets the current local system time: year, month, day-of-week, day, hour, minute, second, ms"
+          "short_desc": "Returns the local system time (year, month, day of week, day, hour, minute, second, millisecond)"
         },
         {
           "input": [
             {
-              "name": "thread",
-              "type": "any"
+              "name": "address",
+              "type": "int"
             },
             {
-              "name": "var",
+              "name": "varIndex",
               "type": "int"
             },
             {
@@ -57718,16 +57718,16 @@
           "id": "0D2E",
           "name": "SET_THREAD_VAR",
           "num_params": 3,
-          "short_desc": "Sets a local variable value in another script thread by variable index"
+          "short_desc": "Writes a value into a local variable of another script by index"
         },
         {
           "input": [
             {
-              "name": "thread",
-              "type": "any"
+              "name": "address",
+              "type": "int"
             },
             {
-              "name": "var",
+              "name": "varIndex",
               "type": "int"
             }
           ],
@@ -57741,7 +57741,7 @@
           "id": "0D2F",
           "name": "GET_THREAD_VAR",
           "num_params": 3,
-          "short_desc": "Gets a local variable value from another script thread by variable index"
+          "short_desc": "Reads a local variable of another script by index"
         },
         {
           "input": [
@@ -57751,13 +57751,13 @@
             },
             {
               "name": "bone",
-              "type": "PedBone"
+              "type": "any"
             }
           ],
           "output": [
             {
-              "name": "bone",
-              "type": "PedBone",
+              "name": "boneData",
+              "type": "int",
               "source": "var_any"
             }
           ],
@@ -57767,31 +57767,31 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Gets a character's bone frame data by bone index or bone name (string)"
+          "short_desc": "Returns a character's bone data by bone index or bone name"
         },
         {
           "input": [
             {
               "name": "bone",
-              "type": "any"
+              "type": "int"
             }
           ],
           "output": [
             {
               "name": "offsetVector",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             }
           ],
           "id": "0D31",
           "name": "GET_BONE_OFFSET",
           "num_params": 2,
-          "short_desc": "Gets the offset vector (relative position) of a bone frame"
+          "short_desc": "Returns the offset vector (relative position) of a bone frame"
         },
         {
           "input": [
             {
-              "name": "bone",
+              "name": "boneData",
               "type": "int"
             }
           ],
@@ -57805,7 +57805,7 @@
           "id": "0D32",
           "name": "GET_BONE_QUAT",
           "num_params": 2,
-          "short_desc": "Returns a pointer to the rotation quaternion (RtQuat) of a bone frame"
+          "short_desc": "Returns a pointer to the rotation quaternion of a bone frame"
         },
         {
           "input": [
@@ -57815,11 +57815,11 @@
             },
             {
               "name": "door",
-              "type": "VehicleDoors"
+              "type": "CarNodeDoor"
             },
             {
               "name": "windowState",
-              "type": "WeaponState"
+              "type": "bool"
             }
           ],
           "id": "0D33",
@@ -57869,7 +57869,7 @@
           "id": "0D34",
           "name": "GET_CAR_COLLIDED_ENTITIES",
           "num_params": 7,
-          "short_desc": "Stores up to 6 entities that a car has collided with into variables"
+          "short_desc": "Stores up to 6 entities a car has collided with into variables"
         },
         {
           "input": [
@@ -57913,7 +57913,7 @@
           "id": "0D35",
           "name": "GET_CHAR_COLLIDED_ENTITIES",
           "num_params": 7,
-          "short_desc": "Stores up to 6 entities that a character has collided with into variables"
+          "short_desc": "Stores up to 6 entities a character has collided with into variables"
         },
         {
           "input": [
@@ -57957,16 +57957,16 @@
           "id": "0D36",
           "name": "GET_OBJECT_COLLIDED_ENTITIES",
           "num_params": 7,
-          "short_desc": "Stores up to 6 entities that an object has collided with into variables"
+          "short_desc": "Stores up to 6 entities an object has collided with into variables"
         },
         {
           "input": [
             {
-              "name": "struct",
+              "name": "address",
               "type": "int"
             },
             {
-              "name": "param",
+              "name": "index",
               "type": "int"
             },
             {
@@ -57977,16 +57977,16 @@
           "id": "0D37",
           "name": "SET_STRUCT_PARAM",
           "num_params": 3,
-          "short_desc": "Sets a 4-byte parameter value in a struct by element index (raw memory write)"
+          "short_desc": "Writes a 4-byte value into a struct by element index"
         },
         {
           "input": [
             {
-              "name": "struc",
+              "name": "address",
               "type": "int"
             },
             {
-              "name": "param",
+              "name": "index",
               "type": "int"
             }
           ],
@@ -58000,7 +58000,7 @@
           "id": "0D38",
           "name": "GET_STRUCT_PARAM",
           "num_params": 3,
-          "short_desc": "Gets a 4-byte parameter value from a struct by element index (raw memory read)"
+          "short_desc": "Reads a 4-byte value from a struct by element index"
         },
         {
           "input": [
@@ -58019,7 +58019,7 @@
           "id": "0D39",
           "name": "GET_CHAR_MAX_HEALTH",
           "num_params": 2,
-          "short_desc": "Gets the maximum health value of a character (CPed.m_fMaxHealth)"
+          "short_desc": "Returns the maximum health of a character"
         },
         {
           "input": [
@@ -58106,14 +58106,17 @@
             },
             {
               "name": "entity",
-              "type": "float",
+              "type": "int",
               "source": "var_any"
             }
           ],
           "id": "0D3A",
           "name": "GET_COLLISION_BETWEEN_POINTS",
           "num_params": 20,
-          "short_desc": "Performs a line-of-sight collision test between two 3D points with configurable filter flags"
+          "short_desc": "Casts a line between two points and returns the collision point, entity and colpoint data",
+          "attrs": {
+            "is_condition": true
+          }
         },
         {
           "input": [
@@ -58142,7 +58145,7 @@
           "id": "0D3B",
           "name": "GET_COL_DATA_NORMAL_VECTOR",
           "num_params": 4,
-          "short_desc": "Gets the surface normal vector (X, Y, Z) from a CColPoint"
+          "short_desc": "Returns the surface normal vector of a colpoint"
         },
         {
           "input": [
@@ -58161,7 +58164,7 @@
           "id": "0D3C",
           "name": "GET_COL_DATA_SURFACE",
           "num_params": 2,
-          "short_desc": "Gets the surface type ID from a CColPoint"
+          "short_desc": "Returns the surface type of a colpoint"
         },
         {
           "input": [
@@ -58180,7 +58183,7 @@
           "id": "0D3D",
           "name": "GET_COL_DATA_LIGHTING",
           "num_params": 2,
-          "short_desc": "Gets the lighting value (packed day/night) from a CColPoint"
+          "short_desc": "Returns the lighting of a colpoint (day in the low nibble, night in the high nibble)"
         },
         {
           "input": [
@@ -58199,7 +58202,7 @@
           "id": "0D3E",
           "name": "GET_COL_DATA_DEPTH",
           "num_params": 2,
-          "short_desc": "Gets the depth value from a CColPoint"
+          "short_desc": "Returns the depth of a colpoint"
         },
         {
           "input": [
@@ -58256,7 +58259,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Finds the intersection point(s) between two 2D circles, returns true if they intersect"
+          "short_desc": "Finds the intersection points of two 2D circles"
         },
         {
           "input": [
@@ -58289,20 +58292,23 @@
               "type": "BlendValues"
             },
             {
-              "name": "unused",
+              "name": "priority",
               "type": "int"
             }
           ],
           "id": "0D40",
           "name": "DRAW_SHAPE",
           "num_params": 8,
-          "short_desc": "Draws a 2D polygon shape with primitive type, texture, vertex data and blend modes"
+          "short_desc": "Draws a 2D shape with primitive type, texture, vertex data and blend modes; false when pVerts is 0, numVerts is not 1..20, or the frame's 100 shapes are used up",
+          "attrs": {
+            "is_condition": true
+          }
         },
         {
           "input": [
             {
-              "name": "shape",
-              "type": "any"
+              "name": "pVerts",
+              "type": "int"
             },
             {
               "name": "vertex",
@@ -58360,7 +58366,10 @@
           "id": "0D41",
           "name": "SETUP_SHAPE_VERTEX",
           "num_params": 14,
-          "short_desc": "Sets up a vertex for a 2D shape with position, RHW, color, UV and optional screen-flip"
+          "short_desc": "Writes position, RHW, color and UV into a 2D shape vertex; false when the address or the vertex number is unusable",
+          "attrs": {
+            "is_condition": true
+          }
         },
         {
           "input": [
@@ -58379,7 +58388,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Loads a TXD texture dictionary from a file and registers it by a name"
+          "short_desc": "Loads a TXD texture dictionary from a file and registers it under a name"
         },
         {
           "input": [
@@ -58398,7 +58407,7 @@
           "id": "0D43",
           "name": "GET_TXD_ID",
           "num_params": 2,
-          "short_desc": "Gets the TXD slot ID for a named texture dictionary"
+          "short_desc": "Returns the TXD slot index of a named texture dictionary"
         },
         {
           "input": [
@@ -58424,24 +58433,24 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Finds a texture by name within a named texture dictionary and returns its pointer"
+          "short_desc": "Finds a texture by name in a named texture dictionary"
         },
         {
           "input": [
             {
-              "name": "shape",
-              "type": "any"
+              "name": "pVerts",
+              "type": "int"
             },
             {
               "name": "numVerts",
               "type": "int"
             },
             {
-              "name": "x",
+              "name": "centerX",
               "type": "float"
             },
             {
-              "name": "y",
+              "name": "centerY",
               "type": "float"
             },
             {
@@ -58452,7 +58461,10 @@
           "id": "0D45",
           "name": "ROTATE_SHAPE_VERTICES",
           "num_params": 5,
-          "short_desc": "Rotates all vertices of a 2D shape around a pivot point by an angle (degrees)"
+          "short_desc": "Rotates a block of 2D shape vertices around a point; false when pVerts is 0, numVerts is not positive, or numVerts exceeds 20 for the plugin buffer",
+          "attrs": {
+            "is_condition": true
+          }
         },
         {
           "input": [
@@ -58478,7 +58490,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Finds a texture by name within a texture dictionary identified by slot ID"
+          "short_desc": "Finds a texture by name in a texture dictionary by slot index"
         },
         {
           "input": [
@@ -58500,7 +58512,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Gets the TXD slot index used by a given model"
+          "short_desc": "Returns the TXD slot index used by a model"
         },
         {
           "input": [
@@ -58522,7 +58534,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Gets the CRC32 hash key of a model (from CBaseModelInfo.m_nKey)"
+          "short_desc": "Returns the CRC32 key of a model"
         },
         {
           "input": [
@@ -58538,7 +58550,7 @@
           "output": [
             {
               "name": "result",
-              "type": "bool",
+              "type": "int",
               "source": "var_any"
             }
           ],
@@ -58548,24 +58560,24 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Compares two strings, returns 0 if equal, condition true if equal"
+          "short_desc": "Compares two strings and returns the comparison result (the condition is true when they are equal)"
         },
         {
           "input": [
             {
-              "name": "string",
+              "name": "destination",
               "type": "string",
               "source": "var_any"
             },
             {
-              "name": "append",
+              "name": "source",
               "type": "string"
             }
           ],
           "id": "0D4A",
           "name": "STRING_CAT",
           "num_params": 2,
-          "short_desc": "Concatenates (appends) a source string to a destination string buffer"
+          "short_desc": "Appends a source string to a destination string buffer"
         },
         {
           "input": [
@@ -58592,7 +58604,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Finds the first occurrence of a substring within a string, returns pointer or NULL"
+          "short_desc": "Finds the first occurrence of a substring; returns a pointer into an internal copy (test only for zero) or 0"
         },
         {
           "input": [
@@ -58611,7 +58623,7 @@
           "id": "0D4C",
           "name": "STRING_LEN",
           "num_params": 2,
-          "short_desc": "Gets the length of a string (strlen)"
+          "short_desc": "Returns the length of a string"
         },
         {
           "input": [
@@ -58628,13 +58640,13 @@
           "id": "0D4D",
           "name": "STRING_CPY",
           "num_params": 2,
-          "short_desc": "Copies a source string to a destination string buffer (strcpy)"
+          "short_desc": "Copies a source string into a destination string buffer"
         },
         {
           "input": [
             {
               "name": "struct",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "offset",
@@ -58655,7 +58667,7 @@
           "id": "0D4E",
           "name": "GET_STRUCT_FIELD",
           "num_params": 4,
-          "short_desc": "Reads a value from a struct at a byte offset with specifiable size (supports string reads)"
+          "short_desc": "Reads a value of the given size from a struct at a byte offset"
         },
         {
           "input": [
@@ -58679,7 +58691,7 @@
           "id": "0D4F",
           "name": "SET_STRUCT_FIELD",
           "num_params": 4,
-          "short_desc": "Writes a value to a struct at a byte offset with specifiable size (supports string writes)"
+          "short_desc": "Writes a value of the given size into a struct at a byte offset"
         },
         {
           "input": [
@@ -58728,22 +58740,22 @@
               "type": "int"
             },
             {
-              "name": "blue",
-              "type": "int"
-            },
-            {
               "name": "green",
               "type": "int"
             },
             {
+              "name": "blue",
+              "type": "int"
+            },
+            {
               "name": "shadowData",
-              "type": "any"
+              "type": "int"
             }
           ],
           "id": "0D50",
           "name": "DRAW_TEMPORARY_SHADOW",
           "num_params": 14,
-          "short_desc": "Draws a temporary shadow with position, size, rotation, texture, color and intensity"
+          "short_desc": "Draws a temporary shadow with type, position, size, rotation, texture, color and intensity"
         },
         {
           "input": [
@@ -58807,7 +58819,7 @@
           "id": "0D51",
           "name": "DRAW_PERMANENT_SHADOW",
           "num_params": 14,
-          "short_desc": "Draws a permanent shadow with position, size, rotation, texture, color and duration (ms)"
+          "short_desc": "Draws a permanent shadow with type, position, size, rotation, texture, color and duration"
         },
         {
           "input": [
@@ -58848,11 +58860,11 @@
               "type": "int"
             },
             {
-              "name": "blue",
+              "name": "green",
               "type": "int"
             },
             {
-              "name": "green",
+              "name": "blue",
               "type": "int"
             },
             {
@@ -58863,7 +58875,7 @@
           "id": "0D52",
           "name": "DRAW_TEMPORARY_LIGHT",
           "num_params": 12,
-          "short_desc": "Draws a temporary point light with type, position, direction, radius and RGB color"
+          "short_desc": "Draws a temporary light with type, position, direction, radius and RGB color"
         },
         {
           "input": [
@@ -58876,11 +58888,11 @@
               "type": "int"
             },
             {
-              "name": "blue",
+              "name": "green",
               "type": "int"
             },
             {
-              "name": "green",
+              "name": "blue",
               "type": "int"
             },
             {
@@ -58911,7 +58923,7 @@
           "id": "0D53",
           "name": "DRAW_TEMPORARY_CORONA",
           "num_params": 10,
-          "short_desc": "Draws a temporary corona (glow) with texture, RGBA color, position and size"
+          "short_desc": "Draws a temporary corona with texture, RGBA color, position and size"
         },
         {
           "input": [
@@ -58991,7 +59003,7 @@
           "id": "0D54",
           "name": "DRAW_TEMPORARY_CORONA_EX",
           "num_params": 18,
-          "short_desc": "Draws a corona with extended parameters: farClip, nearClip, flare type, reflection, fade speed"
+          "short_desc": "Draws a temporary corona with texture, color, position, size and extended parameters"
         },
         {
           "output": [
@@ -59001,12 +59013,12 @@
               "source": "var_any"
             },
             {
-              "name": "coreBlue",
+              "name": "coreGreen",
               "type": "int",
               "source": "var_any"
             },
             {
-              "name": "coreGreen",
+              "name": "coreBlue",
               "type": "int",
               "source": "var_any"
             },
@@ -59016,12 +59028,12 @@
               "source": "var_any"
             },
             {
-              "name": "glowBlue",
+              "name": "glowGreen",
               "type": "int",
               "source": "var_any"
             },
             {
-              "name": "glowGreen",
+              "name": "glowBlue",
               "type": "int",
               "source": "var_any"
             }
@@ -59029,7 +59041,7 @@
           "id": "0D55",
           "name": "GET_SUN_COLORS",
           "num_params": 6,
-          "short_desc": "Gets the current sun core RGB color and sun corona (glow) RGB color"
+          "short_desc": "Returns the current sun core and corona (glow) RGB colors"
         },
         {
           "output": [
@@ -59047,7 +59059,7 @@
           "id": "0D56",
           "name": "GET_SUN_SCREEN_COORS",
           "num_params": 2,
-          "short_desc": "Gets the sun's 2D screen coordinates"
+          "short_desc": "Returns the sun's 2D screen coordinates in actual screen pixels"
         },
         {
           "output": [
@@ -59073,7 +59085,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Gets the sun's 3D world position, returns false if sun is below horizon"
+          "short_desc": "Returns the direction to the sun scaled by twice the far clip distance, the condition is false when the sun is below the horizon"
         },
         {
           "output": [
@@ -59091,7 +59103,7 @@
           "id": "0D58",
           "name": "GET_SUN_SIZE",
           "num_params": 2,
-          "short_desc": "Gets the sun's core size and glow (corona) size"
+          "short_desc": "Returns the sun's core and glow (corona) sizes"
         },
         {
           "output": [
@@ -59104,17 +59116,17 @@
           "id": "0D59",
           "name": "GET_CURRENT_WEATHER",
           "num_params": 1,
-          "short_desc": "Gets the current weather type (CWeather::OldWeatherType)"
+          "short_desc": "Returns the weather type the game is currently blending from"
         },
         {
           "output": [
             {
-              "name": "ns",
+              "name": "nsColor",
               "type": "TrafficLightColors",
               "source": "var_any"
             },
             {
-              "name": "we",
+              "name": "weColor",
               "type": "TrafficLightColors",
               "source": "var_any"
             }
@@ -59122,7 +59134,7 @@
           "id": "0D5A",
           "name": "GET_TRAFFICLIGHTS_CURRENT_COLOR",
           "num_params": 2,
-          "short_desc": "Gets the current traffic light colors for North-South and West-East directions"
+          "short_desc": "Returns the current North-South and West-East traffic light colors"
         },
         {
           "input": [
@@ -59178,7 +59190,10 @@
           "id": "0D5B",
           "name": "DRAW_SPOTLIGHT",
           "num_params": 12,
-          "short_desc": "Draws a spotlight cone from origin to target with base/target radius and shadow options"
+          "short_desc": "Draws a spotlight cone from origin to target with base/target radius and shadow options; false once the frame's 100 spotlights are used up",
+          "attrs": {
+            "is_condition": true
+          }
         },
         {
           "input": [
@@ -59194,14 +59209,14 @@
           "output": [
             {
               "name": "damageState",
-              "type": "bool",
+              "type": "int",
               "source": "var_any"
             }
           ],
           "id": "0D5C",
           "name": "GET_CAR_LIGHT_DAMAGE_STATUS",
           "num_params": 3,
-          "short_desc": "Gets the damage state of a specific car light (e.g. headlight, taillight)"
+          "short_desc": "Returns the damage state of a specific car light"
         },
         {
           "input": [
@@ -59211,17 +59226,17 @@
             },
             {
               "name": "light",
-              "type": "CarLights"
+              "type": "LightTypesCar"
             },
             {
               "name": "damageState",
-              "type": "bool"
+              "type": "int"
             }
           ],
           "id": "0D5D",
           "name": "SET_CAR_LIGHT_DAMAGE_STATUS",
           "num_params": 3,
-          "short_desc": "Sets the damage state of a specific car light (e.g. headlight, taillight)"
+          "short_desc": "Sets the damage state of a specific car light"
         },
         {
           "input": [
@@ -59245,7 +59260,7 @@
           "id": "0D5E",
           "name": "GET_VEHICLE_CLASS_AND_SUBCLASS",
           "num_params": 3,
-          "short_desc": "Gets the vehicle class and subclass type identifiers"
+          "short_desc": "Returns the vehicle type and subclass values"
         },
         {
           "input": [
@@ -59289,7 +59304,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Gets the position of a vehicle dummy element by type index (world or local space)"
+          "short_desc": "Returns the position of a vehicle dummy element in world or local space"
         },
         {
           "input": [
@@ -59340,7 +59355,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Creates a projectile (e.g. missile) from an entity toward a target with configurable force"
+          "short_desc": "Creates a projectile launched from an entity along a direction vector with the given force"
         },
         {
           "input": [
@@ -59356,7 +59371,7 @@
           "output": [
             {
               "name": "texture",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             }
           ],
@@ -59367,7 +59382,7 @@
             "is_condition": true,
             "is_static": true
           },
-          "short_desc": "Loads a texture from a BMP file, optionally with a separate mask file for alpha channel",
+          "short_desc": "Loads a texture from a BMP file with an optional mask file",
           "class": "Texture",
           "member": "LoadFromBmpFile"
         },
@@ -59381,7 +59396,7 @@
           "output": [
             {
               "name": "texture",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             }
           ],
@@ -59426,7 +59441,10 @@
           "id": "0D65",
           "name": "PRINT_TEMPORARY_TEXT",
           "num_params": 6,
-          "short_desc": "Prints temporary text on screen at position with scale and font style (basic version)"
+          "short_desc": "Prints temporary text on screen with position, scale and font style; false once the frame's 100 prints are used up",
+          "attrs": {
+            "is_condition": true
+          }
         },
         {
           "input": [
@@ -59534,7 +59552,10 @@
           "id": "0D66",
           "name": "PRINT_TEMPORARY_TEXT_EX",
           "num_params": 25,
-          "short_desc": "Prints temporary text on screen with full formatting: font, color, alignment, outline, shadow"
+          "short_desc": "Prints temporary text on screen with full formatting (font, color, alignment, outline, shadow, background); false once the frame's 100 prints are used up",
+          "attrs": {
+            "is_condition": true
+          }
         },
         {
           "input": [
@@ -59546,19 +59567,19 @@
           "output": [
             {
               "name": "sfxVolume",
-              "type": "float",
+              "type": "any",
               "source": "var_any"
             },
             {
               "name": "radioVolume",
-              "type": "float",
+              "type": "any",
               "source": "var_any"
             }
           ],
           "id": "0D72",
           "name": "GET_GAME_VOLUME",
           "num_params": 3,
-          "short_desc": "Gets the current SFX and music/radio volume settings as int or float"
+          "short_desc": "Returns the SFX and radio volume settings as floats regardless of type"
         },
         {
           "input": [
@@ -59570,19 +59591,19 @@
           "output": [
             {
               "name": "width",
-              "type": "float",
+              "type": "any",
               "source": "var_any"
             },
             {
               "name": "height",
-              "type": "float",
+              "type": "any",
               "source": "var_any"
             }
           ],
           "id": "0D73",
           "name": "GET_SCREEN_WIDTH_AND_HEIGHT",
           "num_params": 3,
-          "short_desc": "Gets the screen width and height as integer or float values"
+          "short_desc": "Returns the screen width and height as floats regardless of type"
         },
         {
           "input": [
@@ -59601,7 +59622,7 @@
           "id": "0D74",
           "name": "GET_COMPONENT_PARENT_COMPONENT",
           "num_params": 2,
-          "short_desc": "Gets the parent frame (RwFrame) of a component",
+          "short_desc": "Returns the parent frame of a component",
           "class": "Component",
           "member": "GetParentComponent"
         },
@@ -59622,7 +59643,7 @@
           "id": "0D75",
           "name": "GET_COMPONENT_NUM_OBJECTS",
           "num_params": 2,
-          "short_desc": "Gets the number of RpAtomic objects within a component",
+          "short_desc": "Returns the number of atomic objects in a component",
           "class": "Component",
           "member": "GetNumObjects"
         },
@@ -59630,17 +59651,17 @@
           "input": [
             {
               "name": "component",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "object",
-              "type": "any"
+              "type": "int"
             }
           ],
           "output": [
             {
               "name": "componentObject",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             }
           ],
@@ -59650,13 +59671,13 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Gets an RpAtomic object by index from a component's child objects"
+          "short_desc": "Returns the atomic object of a component by index"
         },
         {
           "input": [
             {
               "name": "objectAtomic",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "hide",
@@ -59666,7 +59687,7 @@
           "id": "0D77",
           "name": "HIDE_OBJECT_ATOMIC",
           "num_params": 2,
-          "short_desc": "Hides (1) or shows (0) an atomic object by modifying its render flags"
+          "short_desc": "Hides or shows an atomic by overwriting its object flag byte (0 hidden, 4 visible)"
         },
         {
           "input": [
@@ -59689,13 +59710,13 @@
           "id": "0D78",
           "name": "GET_OBJECT_ATOMIC_FLAG",
           "num_params": 3,
-          "short_desc": "Checks if a specific visibility flag is set on an atomic object"
+          "short_desc": "Returns whether a specific visibility flag bit is set on an atomic object"
         },
         {
           "input": [
             {
               "name": "object",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "atomicFlag",
@@ -59715,7 +59736,7 @@
           "input": [
             {
               "name": "object",
-              "type": "any"
+              "type": "int"
             }
           ],
           "output": [
@@ -59731,13 +59752,13 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Gets the number of materials in an atomic object's geometry"
+          "short_desc": "Returns the number of materials in the atomic's geometry"
         },
         {
           "input": [
             {
               "name": "object",
-              "type": "any"
+              "type": "int"
             },
             {
               "name": "material",
@@ -59747,7 +59768,7 @@
           "output": [
             {
               "name": "texture",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             }
           ],
@@ -59757,7 +59778,7 @@
           "attrs": {
             "is_condition": true
           },
-          "short_desc": "Gets the texture pointer for a material by index from an atomic geometry"
+          "short_desc": "Returns the texture of a material by index from the atomic's geometry"
         },
         {
           "input": [
@@ -59769,7 +59790,7 @@
           "output": [
             {
               "name": "texture",
-              "type": "any",
+              "type": "int",
               "source": "var_any"
             }
           ],
@@ -59794,7 +59815,7 @@
           "id": "0D7D",
           "name": "CLEAN_LOADED_TEXTURE",
           "num_params": 1,
-          "short_desc": "Unloads/frees a previously loaded texture from memory",
+          "short_desc": "Unloads a previously loaded texture from memory",
           "class": "Texture",
           "member": "CleanLoaded"
         },
@@ -59825,15 +59846,15 @@
               "type": "int"
             },
             {
-              "name": "blue",
-              "type": "int"
-            },
-            {
               "name": "green",
               "type": "int"
             },
             {
-              "name": "aplha",
+              "name": "blue",
+              "type": "int"
+            },
+            {
+              "name": "alpha",
               "type": "int"
             },
             {
@@ -59844,11 +59865,12 @@
           "id": "0D7E",
           "name": "DRAW_2D_SPRITE",
           "num_params": 10,
-          "short_desc": "Draws a 2D sprite with texture, rectangle corners, RGBA color and rotation angle",
+          "short_desc": "Draws a 2D sprite with texture, rectangle corners, RGBA color and rotation angle; false once the frame's 200 sprites are used up",
           "class": "Sprite",
           "member": "Draw2D",
           "attrs": {
-            "is_static": true
+            "is_static": true,
+            "is_condition": true
           }
         },
         {
@@ -59945,11 +59967,12 @@
           "id": "0D7F",
           "name": "DRAW_2D_SPRITE_WITH_GRADIENT",
           "num_params": 22,
-          "short_desc": "Draws a 2D sprite with per-vertex colors (gradient) using texture and rectangle",
+          "short_desc": "Draws a 2D sprite with per-vertex colors (gradient) using texture and rectangle corners; false once the frame's 200 sprites are used up",
           "class": "Sprite",
           "member": "Draw2DWithGradient",
           "attrs": {
-            "is_static": true
+            "is_static": true,
+            "is_condition": true
           }
         }
       ]

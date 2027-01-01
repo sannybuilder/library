@@ -1,0 +1,3 @@
+This command finds the first occurrence of a substring in a string (`strstr`) and returns its address as an integer, or `0` when the substring is not present.
+
+The command is a condition: true when the substring is found, false otherwise. Matching is exact and case-sensitive. An empty substring is treated as found and returns a non-zero address. Current builds copy both inputs into the handler's own 100-byte local buffers, so the returned address points into that temporary copy rather than the caller's original buffer; do not dereference or keep the returned pointer, only test it for zero/non-zero.

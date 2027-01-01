@@ -1,0 +1,3 @@
+This command returns the texture pointer of a material in an atomic's geometry (`geometry->matList.materials[material]->texture`) and sets the condition true when the atomic has a geometry and the material index is in range.
+
+Out-of-range indices (including `-1`, which is a large unsigned value) write `0` and set the condition false, as does an atomic without a geometry. The command can return a non-zero condition with texture `0` if the material exists but has no texture. The atomic is a pointer from `GET_COMPONENT_OBJECT`, not a handle; the returned texture belongs to the model and must not be freed. The atomic pointer is not validated; passing `0` crashes.
